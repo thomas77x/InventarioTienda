@@ -1,0 +1,54 @@
+<div class="container mt-4" style="max-width: 600px;">
+  <div class="card shadow-sm">
+    <div class="card-header  text-white" style="background-color: #07203f">
+      <h4 class="mb-0">Registrar Entrada / Salida</h4>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="moveForm" (ngSubmit)="onSubmit()">
+
+        <div class="mb-3">
+          <label class="form-label">Producto</label>
+          <select class="form-select" formControlName="producto_id"
+                  [class.is-invalid]="moveForm.get('producto_id')?.invalid && moveForm.get('producto_id')?.touched">
+            <option value="" disabled>Seleccione un producto...</option>
+            <option *ngFor="let prod of productos" [value]="prod.id">
+              {{ prod.sku }} - {{ prod.nombre }}
+            </option>
+          </select>
+          <div class="invalid-feedback">Seleccione un producto.</div>
+
+          <div *ngIf="stockActual !== null" class="form-text text-primary fw-bold">
+            Stock actual disponible: {{ stockActual }} unidades
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label d-block">Tipo de Movimiento</label>
+          <div class="btn-group" role="group">
+            <input type="radio" class="btn-check" formControlName="tipo" value="entrada" id="btnRadio1" autocomplete="off">
+            <label class="btn btn-outline-success" for="btnRadio1">Entrada (+)</label>
+
+            <input type="radio" class="btn-check" formControlName="tipo" value="salida" id="btnRadio2" autocomplete="off">
+            <label class="btn btn-outline-danger" for="btnRadio2">Salida (-)</label>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Cantidad</label>
+          <input type="number" class="form-control" formControlName="cantidad" min="1"
+                 [class.is-invalid]="moveForm.get('cantidad')?.invalid && moveForm.get('cantidad')?.touched">
+          <div class="invalid-feedback">La cantidad debe ser mayor a 0.</div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn btn-lg" [disabled]="enviando" style="background-color: #29F0B4">
+            {{ enviando ? 'Procesando...' : 'Registrar Movimiento' }}
+          </button>
+          <a routerLink="/movimientos" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

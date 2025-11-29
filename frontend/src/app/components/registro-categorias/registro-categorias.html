@@ -1,0 +1,28 @@
+<div class="container mt-5" style="max-width: 500px;">
+  <div class="card shadow">
+    <div class="card-header  text-white" style="background-color: #07203f">
+      <h4 class="mb-0">Nueva Categoría</h4>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="catForm" (ngSubmit)="onSubmit()">
+
+        <div class="mb-4">
+          <label class="form-label">Nombre de la Categoría</label>
+          <input type="text" class="form-control" formControlName="nombre"
+                 placeholder="Ej. Electrónica, Ropa, Hogar..."
+                 [class.is-invalid]="catForm.get('nombre')?.invalid && catForm.get('nombre')?.touched">
+
+        </div>
+
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn " [disabled]="enviando" style="background-color: #29F0B4">
+            {{ enviando ? 'Guardando...' : 'Guardar Categoría' }}
+          </button>
+          <a routerLink="/categorias" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

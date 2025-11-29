@@ -1,0 +1,48 @@
+<div class="container fade-in">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Listado de Productos</h2>
+    <a href="/productos/registro" class="btn text-dark" style="background-color: #29F0B4 ">
+      <i class="bi bi-plus-lg"></i> Nuevo Producto
+    </a>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && productos.length > 0" class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle mb-0" >
+      <thead class="table-light" >
+      <tr>
+        <th>SKU</th>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th class="text-end">Precio</th>
+        <th class="text-center">Stock</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let prod of productos">
+        <td class="fw-bold text-secondary">{{ prod.sku }}</td>
+        <td>{{ prod.nombre }}</td>
+        <td>
+          {{ prod.categoria_nombre || 'Sin Categoria' }}
+        </td>
+        <td class="text-end">{{ prod.precio | currency:'USD' }}</td>
+        <td class="text-center">
+            <span [ngClass]="{'badge bg-danger': prod.stock < 5, 'badge bg-success': prod.stock >= 5}">
+              {{ prod.stock }}
+            </span>
+        </td>
+
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && productos.length === 0" class="alert alert-warning text-center">
+    No hay productos registrados.
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="d-flex flex-column flex-shrink-0 p-3 text-white h-100" style="width: 260px; background-color: #07203f">
+
+  <a routerLink="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+    <img src="assets/clickmaint.png" alt="" height="200px" width="210px">
+  </a>
+
+  <hr>
+
+  <ul class="nav nav-pills flex-column mb-auto">
+
+    <li>
+      <a routerLink="/productos" class="nav-link text-white" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <i class="bi bi-box-seam me-2"></i>
+        Listado de Productos
+      </a>
+    </li>
+    <li>
+      <a routerLink="/productos/registro" class="nav-link text-white" routerLinkActive="active">
+        <i class="bi bi-plus-square me-2"></i>
+        Nuevo Producto
+      </a>
+    </li>
+
+    <hr>
+    <li>
+      <a routerLink="/categorias" class="nav-link text-white" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <i class="bi bi-tags me-2"></i>
+        Lista Categorías
+      </a>
+    </li>
+    <li>
+      <a routerLink="/categorias/registro" class="nav-link text-white" routerLinkActive="active">
+        <i class="bi bi-bookmark-plus me-2"></i>
+        Nueva Categoría
+      </a>
+    </li>
+
+    <hr>
+
+    <li>
+      <a routerLink="/movimientos" class="nav-link text-white" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <i class="bi bi-clock-history me-2"></i>
+        Historial
+      </a>
+    </li>
+    <li>
+      <a routerLink="/movimientos/registro" class="nav-link text-white" routerLinkActive="active">
+        <i class="bi bi-arrow-left-right me-2"></i>
+        Registrar E/S
+      </a>
+      <hr>
+
+    </li>
+  </ul>
+
+</div>

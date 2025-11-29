@@ -1,0 +1,48 @@
+<div class="container fade-in">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Historial de Movimientos</h2>
+    <a href="/movimientos/registro" class="btn " style="background-color: #29F0B4 ">
+      <i class="bi bi-arrow-left-right"></i> Registrar Movimiento
+    </a>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && movimientos.length > 0" class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+      <tr>
+        <th>Fecha</th>
+        <th>Producto</th>
+        <th class="text-center">Tipo</th>
+        <th class="text-end">Cantidad</th>
+        <th>SKU</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let mov of movimientos">
+        <td>{{ mov.fecha | date:'medium' }}</td>
+        <td>{{ mov.producto_nombre }}</td>
+        <td class="text-center">
+            <span [ngClass]="{
+              'badge bg-success': mov.tipo === 'entrada',
+              'badge bg-danger': mov.tipo === 'salida'
+            }">
+              {{ mov.tipo | uppercase }}
+            </span>
+        </td>
+        <td class="text-end fw-bold">{{ mov.cantidad }}</td>
+        <td class="text-muted small">{{ mov.sku }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && movimientos.length === 0" class="alert alert-info text-center">
+    No se han registrado movimientos de inventario aún.
+  </div>
+</div>
